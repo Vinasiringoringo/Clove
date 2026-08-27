@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloves & the Global Market: Technical Appendix</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom slide container styling */
+        .slide-container {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .slide-container.active {
+            display: flex;
+            opacity: 1;
+        }
+        /* Custom scrollbar for tables */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Top Bar / Navigation -->
+    <header class="w-full bg-slate-900/85 backdrop-blur border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50">
+        <div class="flex items-center space-x-3">
+            <div class="h-8 w-8 rounded-lg bg-amber-500 flex items-center justify-center font-bold text-slate-950 text-sm">CA</div>
+            <div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs uppercase tracking-wider text-amber-400 font-semibold block">Technical Appendix</span>
+                    <span class="text-[11px] text-slate-400">• Author: <a href="https://www.linkedin.com/in/vina-siringoringo" target="_blank" class="text-sky-400 hover:underline">Vina Margaretha Siringoringo</a></span>
+                </div>
+                <h1 class="text-sm font-bold text-slate-100">Cloves in the Global Market</h1>
+            </div>
+        </div>
+
+        <!-- Slide Indicators & Controls -->
+        <div class="flex items-center space-x-2">
+            <button id="prevBtn" onclick="changeSlide(-1)" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition disabled:opacity-40 disabled:cursor-not-allowed">Previous</button>
+            <span id="slideIndicator" class="text-xs mono-font text-slate-400 px-2">Slide 1 / 8</span>
+            <button id="nextBtn" onclick="changeSlide(1)" class="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition disabled:opacity-40">Next</button>
+        </div>
+    </header>
+
+    <!-- Main Presentation Workspace -->
+    <main class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-8 flex flex-col justify-center relative">
+        
+        <!-- SLIDE 1: Title & Overview -->
+        <div class="slide-container active flex-col space-y-6 bg-slate-900/60 border border-slate-800 p-6 md:p-10 rounded-2xl shadow-2xl relative overflow-hidden" id="slide1">
+            <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div>
+                <span class="text-xs font-bold tracking-widest text-amber-500 uppercase">TECHNICAL APPENDIX A1</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-1">Model Estimation & Diagnostics</h2>
+                <p class="text-slate-400 text-sm mt-1">Supporting technical detail for "Cloves & the Global Market"</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700/50">
+                    <h3 class="text-sm font-semibold text-amber-400 mb-2">HOW TO READ THIS</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        This appendix provides full coefficient estimates, elasticities, structural model specifications, and model diagnostics (2SLS) referenced from the main deck. It is designed for deep-dive validation and is not required reading for a first pass.
+                    </p>
+                </div>
+                <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700/50 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-sm font-semibold text-amber-400 mb-2">DOCUMENT STRUCTURE</h3>
+                        <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+                            <li><strong>A2:</strong> Model Specification Flow Diagram</li>
+                            <li><strong>A3:</strong> Model Fit Summary (R<sup>2</sup>, F-stat, Durbin h)</li>
+                            <li><strong>A4–A6:</strong> Selected Coefficient Tables (Indonesia supply, demand, price)</li>
+                            <li><strong>A7–A8:</strong> Reading Guide & Econometric Glossary</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-700/50 text-[11px] text-slate-400">
+                        Source: Siringoringo, V.P.M. (2022). Analisis Penawaran dan Permintaan Cengkeh Indonesia di Pasar Internasional. Graduate thesis, Universitas Riau.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Model Specification -->
+        <div class="slide-container flex-col space-y-4 bg-slate-900/60 border border-slate-800 p-6 md:p-8 rounded-2xl shadow-2xl" id="slide2">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-amber-500 uppercase">TECHNICAL APPENDIX A2</span>
+                <h2 class="text-xl md:text-2xl font-extrabold text-white mt-1">Model Specification</h2>
+                <p class="text-slate-400 text-xs">Simultaneous structural equation flow mapping interdependencies between global supply, demand, export-import flows, and prices.</p>
+            </div>
+
+            <div class="bg-slate-950/90 p-4 rounded-xl border border-slate-700/60 flex flex-col items-center justify-center relative overflow-hidden min-h-[350px]">
+                <img src="image_d3f682.png" alt="Model Specification Flow Diagram" class="max-h-[340px] w-auto object-contain rounded-lg border border-slate-800" onerror="this.onerror=null; this.src='https://placehold.co/800x500/0f172a/fbbf24?text=Model+Specification+Diagram';">
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Model Fit Summary -->
+        <div class="slide-container flex-col space-y-4 bg-slate-900/60 border border-slate-800 p-6 md:p-8 rounded-2xl shadow-2xl" id="slide3">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-amber-500 uppercase">TECHNICAL APPENDIX A3</span>
+                <h2 class="text-xl md:text-2xl font-extrabold text-white mt-1">Model Fit Summary</h2>
+                <p class="text-slate-400 text-xs">Goodness-of-fit across all 17 estimated equations (Simultaneous-equation model, estimated via Two-Stage Least Squares).</p>
+            </div>
+
+            <div class="overflow-x-auto max-h-[380px] rounded-xl border border-slate-700/60">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-slate-800 text-slate-300 sticky top-0 uppercase font-semibold text-[10px] tracking-wider">
+                        <tr>
+                            <th class="p-3">Equation</th>
+                            <th class="p-3">R<sup>2</sup></th>
+                            <th class="p-3">F-stat</th>
+                            <th class="p-3">Pr > F</th>
+                            <th class="p-3">Durbin h</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300 font-mono text-[11px]">
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Indonesia Clove Supply (SCI)</td><td class="p-3">0.8147</td><td class="p-3">30.77</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">0.0025</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Madagascar Clove Supply (SCM)</td><td class="p-3">0.7331</td><td class="p-3">26.55</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">0.2761</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Tanzania Clove Supply (SCT)</td><td class="p-3">0.8867</td><td class="p-3">75.61</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">-1.4340</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Indonesia Clove Demand (DCI)</td><td class="p-3">0.7367</td><td class="p-3">15.11</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">-1.8690</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Madagascar Clove Demand (DCM)</td><td class="p-3">0.4697</td><td class="p-3">4.78</td><td class="p-3 text-slate-300">0.0029</td><td class="p-3">2.1151</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Tanzania Clove Demand (DCT)</td><td class="p-3">0.8983</td><td class="p-3">38.26</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">1.0543</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Indonesia Real Clove Price (PCIR)</td><td class="p-3">0.9365</td><td class="p-3">52.68</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">-0.0845</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Madagascar Real Clove Price (PCMR)</td><td class="p-3">0.9619</td><td class="p-3">176.47</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">-0.2077</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Tanzania Real Clove Price (PCTR)</td><td class="p-3">0.9637</td><td class="p-3">185.69</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">0.4719</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">World Real Clove Price (PCWR)</td><td class="p-3">0.8880</td><td class="p-3">76.65</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">0.1002</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Indonesia Clove Export (XCI)</td><td class="p-3">0.5424</td><td class="p-3">8.30</td><td class="p-3 text-slate-300">0.0002</td><td class="p-3">-0.6859</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Madagascar Clove Export (XCM)</td><td class="p-3">0.6171</td><td class="p-3">11.28</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">2.2378</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Sri Lanka Clove Export (XCS)</td><td class="p-3">0.6520</td><td class="p-3">13.12</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">1.0393</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Comoros Clove Export (XCC)</td><td class="p-3">0.8966</td><td class="p-3">46.83</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">-1.0081</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">India Clove Import (MCIN)</td><td class="p-3">0.6094</td><td class="p-3">10.92</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">0.0448</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Indonesia Clove Import (MCI)</td><td class="p-3">0.6662</td><td class="p-3">10.78</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">2.1964</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">UAE Clove Import (MCU)</td><td class="p-3">0.6239</td><td class="p-3">11.61</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">-0.3567</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Indonesia Clove Supply -->
+        <div class="slide-container flex-col space-y-4 bg-slate-900/60 border border-slate-800 p-6 md:p-8 rounded-2xl shadow-2xl" id="slide4">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-amber-500 uppercase">TECHNICAL APPENDIX A4</span>
+                <h2 class="text-xl md:text-2xl font-extrabold text-white mt-1">Indonesia Clove Supply</h2>
+                <p class="text-slate-400 text-xs">Full parameter estimates for domestic clove production equation.</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-700/60">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-slate-800 text-slate-300 uppercase font-semibold text-[10px] tracking-wider">
+                        <tr>
+                            <th class="p-3">Variable</th>
+                            <th class="p-3">Coef.</th>
+                            <th class="p-3">t-stat</th>
+                            <th class="p-3">Pr&gt;|t|</th>
+                            <th class="p-3">Elast. SR</th>
+                            <th class="p-3">Elast. LR</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300 font-mono text-[11px]">
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Intercept</td><td class="p-3">2.5641</td><td class="p-3">0.22</td><td class="p-3">0.8301</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Real Indonesia clove price (PCIR)</td><td class="p-3">0.0018</td><td class="p-3">1.86</td><td class="p-3 text-amber-400">0.0737</td><td class="p-3">0.0835</td><td class="p-3">0.1181</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Indonesia harvest area (HCI)</td><td class="p-3">0.1644</td><td class="p-3">4.06</td><td class="p-3 text-amber-400">0.0004</td><td class="p-3">0.7452</td><td class="p-3">1.0537</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Real Indonesia urea price (PUIR)</td><td class="p-3">-0.0247</td><td class="p-3">-2.75</td><td class="p-3 text-amber-400">0.0103</td><td class="p-3">-0.1415</td><td class="p-3">-0.2001</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Indonesia supply, t-1 (LSCI)</td><td class="p-3">0.2928</td><td class="p-3">2.14</td><td class="p-3 text-amber-400">0.0410</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    <strong class="text-amber-400">Interpretation:</strong> Harvest area is the dominant driver of Indonesia's clove supply — inelastic in the short run (0.75) but elastic in the long run (1.05), meaning a 1% increase in planted area raises supply by more than 1% once farmers fully respond.
+                </p>
+                <div class="text-[11px] mono-font text-slate-400 whitespace-nowrap bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-700/50">
+                    R<sup>2</sup> = 0.815 | F = 30.77 | Durbin h = 0.0025
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Indonesia Clove Demand -->
+        <div class="slide-container flex-col space-y-4 bg-slate-900/60 border border-slate-800 p-6 md:p-8 rounded-2xl shadow-2xl" id="slide5">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-amber-500 uppercase">TECHNICAL APPENDIX A5</span>
+                <h2 class="text-xl md:text-2xl font-extrabold text-white mt-1">Indonesia Clove Demand</h2>
+                <p class="text-slate-400 text-xs">Full parameter estimates for domestic clove consumption equation.</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-700/60">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-slate-800 text-slate-300 uppercase font-semibold text-[10px] tracking-wider">
+                        <tr>
+                            <th class="p-3">Variable</th>
+                            <th class="p-3">Coef.</th>
+                            <th class="p-3">t-stat</th>
+                            <th class="p-3">Pr&gt;|t|</th>
+                            <th class="p-3">Elast. SR</th>
+                            <th class="p-3">Elast. LR</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300 font-mono text-[11px]">
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Intercept</td><td class="p-3">25.2256</td><td class="p-3">1.72</td><td class="p-3">0.0969</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Growth of real Indonesia price, t-1 (LGPCIR)</td><td class="p-3">-0.0790</td><td class="p-3">-2.20</td><td class="p-3 text-amber-400">0.0365</td><td class="p-3">-0.0002</td><td class="p-3">-0.0004</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Change in real Indonesia tobacco price (APTBIR)</td><td class="p-3">-0.0002</td><td class="p-3">-1.01</td><td class="p-3">0.3199</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Indonesia GDP per capita (GDPI)</td><td class="p-3">0.0035</td><td class="p-3">0.50</td><td class="p-3">0.6242</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Indonesia cigarette production, t-1 (LQCG)</td><td class="p-3">0.0643</td><td class="p-3">0.58</td><td class="p-3">0.5656</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Indonesia demand, t-1 (LDCI)</td><td class="p-3">0.4735</td><td class="p-3">3.08</td><td class="p-3 text-amber-400">0.0048</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    <strong class="text-amber-400">Interpretation:</strong> Domestic demand is highly persistent — last year's demand is the strongest predictor. Price elasticities are near zero, consistent with demand being driven by the kretek industry's production needs rather than by clove price movements.
+                </p>
+                <div class="text-[11px] mono-font text-slate-400 whitespace-nowrap bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-700/50">
+                    R<sup>2</sup> = 0.737 | F = 15.11 | Durbin h = -1.87
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Indonesia Real Clove Price -->
+        <div class="slide-container flex-col space-y-4 bg-slate-900/60 border border-slate-800 p-6 md:p-8 rounded-2xl shadow-2xl" id="slide6">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-amber-500 uppercase">TECHNICAL APPENDIX A6</span>
+                <h2 class="text-xl md:text-2xl font-extrabold text-white mt-1">Indonesia Real Clove Price</h2>
+                <p class="text-slate-400 text-xs">Full parameter estimates for domestic price determination equation.</p>
+            </div>
+
+            <div class="overflow-x-auto max-h-[280px] rounded-xl border border-slate-700/60">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-slate-800 text-slate-300 uppercase font-semibold text-[10px] tracking-wider sticky top-0">
+                        <tr>
+                            <th class="p-3">Variable</th>
+                            <th class="p-3">Coef.</th>
+                            <th class="p-3">t-stat</th>
+                            <th class="p-3">Pr&gt;|t|</th>
+                            <th class="p-3">Elast. SR</th>
+                            <th class="p-3">Elast. LR</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300 font-mono text-[11px]">
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Intercept</td><td class="p-3">591.92</td><td class="p-3">0.41</td><td class="p-3">0.6861</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Change in Indonesia supply (ASCI)</td><td class="p-3">-2.7500</td><td class="p-3">-0.14</td><td class="p-3">0.8923</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Indonesia demand (DCI)</td><td class="p-3">5.4437</td><td class="p-3">0.33</td><td class="p-3">0.7465</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Change in real world price (APCWR)</td><td class="p-3">0.3024</td><td class="p-3">1.48</td><td class="p-3">0.1515</td><td class="p-3">-0.0356</td><td class="p-3">-0.0382</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Real Indonesia tobacco price (PTBIR)</td><td class="p-3">0.3246</td><td class="p-3">3.50</td><td class="p-3 text-amber-400">0.0018</td><td class="p-3">0.7956</td><td class="p-3">0.8551</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Real Indonesia cigarette price (PCGIR)</td><td class="p-3">0.0653</td><td class="p-3">0.62</td><td class="p-3">0.5438</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">BPPC marketing policy dummy (DMCB)</td><td class="p-3">-3926.35</td><td class="p-3">-4.83</td><td class="p-3 text-amber-400">&lt;.0001</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                        <tr class="hover:bg-slate-800/40"><td class="p-3 font-sans font-medium text-slate-200">Real Indonesia price, t-1 (LPCIR)</td><td class="p-3">0.0696</td><td class="p-3">1.17</td><td class="p-3">0.2519</td><td class="p-3">—</td><td class="p-3">—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    <strong class="text-amber-400">Interpretation:</strong> The 1980s BPPC clove marketing-board policy had the single largest, most significant effect on domestic price (t = -4.83), depressing it sharply. Tobacco price is the strongest live driver today.
+                </p>
+                <div class="text-[11px] mono-font text-slate-400 whitespace-nowrap bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-700/50">
+                    R<sup>2</sup> = 0.937 | F = 52.68 | Durbin h = -0.08
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Reading Guide -->
+        <div class="slide-container flex-col space-y-4 bg-slate-900/60 border border-slate-800 p-6 md:p-8 rounded-2xl shadow-2xl" id="slide7">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-amber-500 uppercase">TECHNICAL APPENDIX A7</span>
+                <h2 class="text-xl md:text-2xl font-extrabold text-white mt-1">Reading Guide & Glossary</h2>
+                <p class="text-slate-400 text-xs">Quick glossary of statistical terms used in this technical appendix.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[340px] overflow-y-auto pr-2">
+                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                    <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wide">2SLS (Two-Stage Least Squares)</h3>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">An estimation method for systems where variables affect each other simultaneously (e.g., price affects supply, but supply also affects price). Corrects for circularity.</p>
+                </div>
+                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                    <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wide">R<sup>2</sup> (Coefficient of Determination)</h3>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">Share of variation in the outcome explained by the model's variables, from 0 (none) to 1 (all). Reported per equation.</p>
+                </div>
+                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                    <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wide">F-statistic / Pr > F</h3>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">Tests whether the equation's variables jointly explain the outcome better than chance. Pr > F below 0.05 is considered statistically significant.</p>
+                </div>
+                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                    <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wide">t-stat / Pr > |t|</h3>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">Tests whether one specific variable's effect is different from zero. Pr > |t| below 0.20 was treated as significant in this study (common in agricultural economics).</p>
+                </div>
+                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                    <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wide">Elasticity</h3>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">The % change in the outcome for a 1% change in the variable. Below 1 = inelastic (unresponsive); above 1 = elastic (responsive).</p>
+                </div>
+                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                    <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wide">Durbin h</h3>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">Tests for serial correlation. Values between -1.96 and 1.96 indicate no significant problem with autocorrelation.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: Conclusion & Reference -->
+        <div class="slide-container flex-col space-y-6 bg-slate-900/60 border border-slate-800 p-6 md:p-10 rounded-2xl shadow-2xl items-center text-center justify-center" id="slide8">
+            <div class="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl font-bold">
+                ✓
+            </div>
+            <div>
+                <span class="text-xs font-bold tracking-widest text-amber-500 uppercase">TECHNICAL APPENDIX A8</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-1">End of Technical Appendix</h2>
+                <p class="text-slate-400 text-sm mt-2 max-w-lg mx-auto">
+                    You have reviewed all statistical tables, model specifications, and diagnostics supporting the global clove market study.
+                </p>
+            </div>
+            
+            <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700/50 max-w-md w-full text-left">
+                <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wide mb-1">Primary Reference</h3>
+                <p class="text-xs text-slate-300">
+                    Siringoringo, V.P.M. (2022). <em>Analisis Penawaran dan Permintaan Cengkeh Indonesia di Pasar Internasional</em>. Graduate thesis, Department of Economics, Universitas Riau.
+                </p>
+            </div>
+
+            <button onclick="currentSlide = 0; updateSlides();" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition shadow-lg">
+                Return to Beginning
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer / Slide Switcher Script -->
+    <footer class="w-full bg-slate-900/80 backdrop-blur border-t border-slate-800 py-3 px-6 text-center text-xs text-slate-500">
+        Cloves & the Global Market Technical Appendix • Designed for Interactive Presentation
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 8;
+
+        function updateSlides() {
+            const slides = document.querySelectorAll('.slide-container');
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            document.getElementById('slideIndicator').innerText = `Slide ${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+            updateSlides();
+        }
+
+        // Keyboard navigation support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+                if (currentSlide < totalSlides - 1) changeSlide(1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                if (currentSlide > 0) changeSlide(-1);
+            }
+        });
+
+        // Initialize state on load
+        window.onload = function() {
+            updateSlides();
+        };
+    </script>
+</body>
+</html>
